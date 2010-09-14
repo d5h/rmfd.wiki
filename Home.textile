@@ -1,1 +1,91 @@
 Welcome to the rmfd wiki!
+
+rmfd is a fork of GNU coreutils' rm command, which adds a --warnings (-w) option.  From the README file:
+
+bc.. rmfd is a fork of rm from GNU Coreutils version 8.5.  It has been
+forked to add the new option --warnings (short name -w).  This option
+reads a list of path names from $HOME/.rmfd/warn.list and warns the
+user if the rmfd invocation will result in the removal of any of those
+files.  The user is issued a prompt to continue, and if the user
+declines, nothing is removed (there is an inherent race condition, so
+once it starts removing files, it will still check the list and never
+remove a file without prompting, but at that point it can't restore
+the files that were already deleted).
+
+It attempts intelligent handling of symbolic links.  If a symbolic
+link is put in the list, rmfd will warn if either the link or the
+target of the link is going to be deleted.  If a directory is found in
+the list, it will furthermore warn if a recursive removal of the
+directories contents are attempted through a symbolic link.
+
+It attempts to catch mistakes with globs.  If a directory D is in the
+list, it will do its best to discern when `cd D ; rm *' or `rm D/*' is
+being invoked, and will warn and prompt for whether to continue.
+
+Other than that, and without the --warnings option, rmfd behaves
+identically to rm.  It is meant to be a drop-in replacement for
+/bin/rm.
+
+Here is a basic example:
+
+        $ cd /tmp
+        $ echo /tmp/d/b > ~/.rmfd/warn.list
+        $ mkdir d
+        $ touch d/{a,b,c}
+        $ rm -rw d
+        rm: WARNING: you are about to remove `/tmp/d/b'; continue? n
+        $ ls d
+        a  b  c
+        $ rm -rw d
+        rm: WARNING: you are about to remove `/tmp/d/b'; continue? y
+        $ ls d
+        ls: cannot access d: No such file or directory
+
+The --warnings option overrides the --force option, so it's simple to
+alias rm to 'rm -w' and use it as you always would.
+
+p. First, rmfd is *not* a substitute for proper system backup and being plain ol' careful.  It is intended as a better-than-nothing early warning system designed to catch mistakes before you have to waste an hour or two restoring half your files.  That said, it does quite a bit and tries to do it in an accurate and correct manner as possible.  Some things (like detecting glob expansions) can't be done perfectly, but in the spirit of Coreutils from which it forked, it makes every attempt to function correctly.
+
+For more complete documentation, see the man page after building.
+
+h3. Comparison with similar tools
+
+The only other similar tool I've seen is "safe-rm":http://www.safe-rm.org.nz/ .  Here are some differences between the two:
+
+|_. rmfd|_. safe-rm|
+|Replaces the standard rm|Wraps the standard rm|
+|Written in C|Written in perl|
+|Protects files and directories in the blacklist even if they would be removed recursively|Only checks files given on the command line|
+|The user is prompted and given an opportunity to abort the entire operation when warned|Blacklisted files are skipped, others are removed|
+|Only allows absolute path names in the warnings list|Allows globs|
+|Breaks POSIX compatibility (specifically, when given the @-f@ option, rm is never supposed to prompt)|???|
+|Handles symbolic links intelligently|???|
+|Attempts to detect glob expansion in protected directories| |
+|Only consults a user-specified list|Consults a system-wide list to which users can append their own list|
+
+Safe-rm comes with a hard-coded default list included here in case you want to use it:
+
+bc. /bin
+/boot
+/dev
+/etc
+/home
+/initrd
+/lib
+/proc
+/root
+/sbin
+/sys
+/usr
+/usr/bin
+/usr/include
+/usr/lib
+/usr/local
+/usr/local/bin
+/usr/local/include
+/usr/local/sbin
+/usr/local/share
+/usr/sbin
+/usr/share
+/usr/src
+/var
