@@ -1,8 +1,10 @@
 Welcome to the rmfd wiki!
 
-rmfd is a fork of GNU coreutils' rm command, which adds a --warnings (-w) option.  From the 0.6 README file:
+rmfd is a fork of GNU coreutils' rm command, which adds a --warnings (-w) option.  From the README file:
 
-bc.. rmfd is a fork of rm from GNU Coreutils version 8.5.  It has been
+bc.. These are the rmfd files.
+
+rmfd is a fork of rm from GNU Coreutils version 8.5.  It has been
 forked to add the new option --warnings (short name -w).  This option
 reads a list of path names from $HOME/.rmfd/warn.list and warns the
 user if the rmfd invocation will result in the removal of any of those
@@ -22,11 +24,14 @@ It attempts to catch mistakes with globs.  If a directory D is in the
 list, it will do its best to discern when `cd D ; rm *' or `rm D/*' is
 being invoked, and will warn and prompt for whether to continue.
 
+When stderr is attached to a terminal it uses color (bright red) for
+warnings to be sure they are not mistaken for normal output.
+
 Other than that, and without the --warnings option, rmfd behaves
 identically to rm.  It is meant to be a drop-in replacement for
 /bin/rm.
 
-Here is a basic example:
+Here are some examples:
 
         $ cd /tmp
         $ echo /tmp/d/b > ~/.rmfd/warn.list
@@ -36,9 +41,23 @@ Here is a basic example:
         rm: WARNING: you are about to remove `/tmp/d/b'; continue? n
         $ ls d
         a  b  c
+        $ echo /tmp/d > ~/.rmfd/warn.list
+        $ cd d
+        $ rm *
+        rm: WARNING: you are about to remove 3 files via `/tmp/d/*'; continue? n
+        $ cd ..
+        $ rm d/*
+        rm: WARNING: you are about to remove 3 files via `/tmp/d/*'; continue? n
+        $ ln -s d e
+        $ rm -rw e
+        rm: WARNING: you are about to recursively remove the contents of `/tmp/d' through symbolic link `e'; continue? n
+        $ rm e
         $ rm -rw d
-        rm: WARNING: you are about to remove `/tmp/d/b'; continue? y
-        $ ls d
+        rm: WARNING: you are about to remove `/tmp/d'; continue? y
+        $ ls d e
+        ls: cannot access d: No such file or directory
+        ls: cannot access e: No such file or directory
+        $ rm ~/.rmfd/warn.list ; touch d ; rm -w d && ls d
         ls: cannot access d: No such file or directory
 
 The --warnings option overrides the --force option, so it's simple to
