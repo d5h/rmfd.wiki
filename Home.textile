@@ -1,6 +1,6 @@
 Welcome to the rmfd wiki!
 
-rmfd is a fork of GNU coreutils' rm command, which adds a --warnings (-w) option.  From the README file:
+rmfd is a fork of GNU coreutils' rm command, which adds a --warnings (-w) option.  From the 0.6 README file:
 
 bc.. rmfd is a fork of rm from GNU Coreutils version 8.5.  It has been
 forked to add the new option --warnings (short name -w).  This option
@@ -44,7 +44,7 @@ Here is a basic example:
 The --warnings option overrides the --force option, so it's simple to
 alias rm to 'rm -w' and use it as you always would.
 
-p. First, rmfd is *not* a substitute for proper system backup and being plain ol' careful.  It is intended as a better-than-nothing early warning system designed to catch mistakes before you have to waste an hour or two restoring half your files.  That said, it does quite a bit and tries to do it in an accurate and correct manner as possible.  Some things (like detecting glob expansions) can't be done perfectly, but in the spirit of Coreutils from which it forked, it makes every attempt to function correctly.
+p. First, rmfd is *not* a substitute for proper system backup and being plain ol' careful.  It is intended as a better-than-nothing system designed to catch mistakes before you have to waste an hour or two restoring half your files.  That said, it does quite a bit to help, and tries to do it in an accurate and correct a manner as possible.  Some things (like detecting glob expansions) can't be done perfectly, but in the spirit of Coreutils from which it forked, it makes every attempt to function robustly.
 
 For more complete documentation, see the man page after building.
 
@@ -55,11 +55,12 @@ The only other similar tool I've seen is "safe-rm":http://www.safe-rm.org.nz/ . 
 |_. rmfd|_. safe-rm|
 |Replaces the standard rm|Wraps the standard rm|
 |Written in C|Written in perl|
-|Protects files and directories in the blacklist even if they would be removed recursively|Only checks files given on the command line|
+|Protects files and directories in the blacklist even if they would be removed via recursion|Checks only files given on the command line|
 |The user is prompted and given an opportunity to abort the entire operation when warned|Blacklisted files are skipped, others are removed|
 |Only allows absolute path names in the warnings list|Allows globs|
 |Breaks POSIX compatibility (specifically, when given the @-f@ option, rm is never supposed to prompt)|???|
-|Handles symbolic links intelligently|???|
+|Handles symbolic links intelligently|I haven't tested this...|
+|Includes an automated test suite|Manual tests are run before release|
 |Attempts to detect glob expansion in protected directories| |
 |Only consults a user-specified list|Consults a system-wide list to which users can append their own list|
 
