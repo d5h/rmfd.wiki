@@ -58,7 +58,7 @@ The only other similar tool I've seen is "safe-rm":http://www.safe-rm.org.nz/ . 
 |Protects files and directories in the blacklist even if they would be removed via recursion|Checks only files given on the command line|
 |The user is prompted before any files are removed and given an opportunity to abort the entire operation when warned|Blacklisted files are skipped, others are removed|
 |Only allows absolute path names in the warnings list|Allows globs|
-|Breaks POSIX compatibility (specifically, when given the @-f@ option, rm is never supposed to prompt)|???|
+|Breaks POSIX compatibility (specifically, when given the @-f@ option, rm is never supposed to prompt)|Removes arguments from the argument list, so it can fail when all arguments are removed (I'm not sure what POSIX says about this)|
 |Handles symbolic links intelligently|Symbolic links can always be removed|
 |Includes an automated test suite|Manual tests are run before release|
 |Attempts to detect glob expansion in protected directories| |
