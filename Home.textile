@@ -69,7 +69,7 @@ For more complete documentation, see the man page after building.
 
 h3. Comparison with similar tools
 
-The only other similar tool I've seen is "safe-rm":http://www.safe-rm.org.nz/ .  Here are some differences between the two:
+The only other similar tool I've seen is "safe-rm":https://launchpad.net/safe-rm.  Here are some differences between the two:
 
 |_. rmfd|_. safe-rm|
 |Replaces the standard rm|Wraps the standard rm|
